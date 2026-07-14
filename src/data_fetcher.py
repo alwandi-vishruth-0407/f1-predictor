@@ -22,7 +22,7 @@ def fetch_season_results(year: int) -> pd.DataFrame :
 
         try:#get the session results and load it 
             session = fastf1.get_session(year,round_num,'R')
-            session.load(telemetry=False , livedata=False, weather=False)
+            session.load(telemetry=False, weather=False, messages=False)
             # get the session results and copy it and add contexts columns 
             results = session.results.copy()
 
@@ -53,7 +53,7 @@ def fetch_season_qualifying(year: int)-> pd.DataFrame:
 
         try:
             session = fastf1.get_session(year,round_num,'Q')
-            session.load(telemetry=False , livedata=False, weather=False)
+            session.load(telemetry=False, weather=False, messages=False)
 
             results = session.results.copy()
             results['Year'] = year
@@ -63,14 +63,14 @@ def fetch_season_qualifying(year: int)-> pd.DataFrame:
             all_results.append(results)
             print(f"   Round {round_num}: {event_name} (Qualifying)")
         except Exception as e:
-            print(f"  ✗ Round {round_num}: {event_name} (Qualifying) — {e}")
+            print(f"  X Round {round_num}: {event_name} (Qualifying) - {e}")
     
     if all_results:
         return pd.concat(all_results, ignore_index=True)
     return None
 
 if __name__ == '__main__':
-    seasons = [2022, 2023, 2024]
+    seasons = [2024]  # 2022 and 2023 already fetched, only need 2024
     for year in seasons:
         print(f"\n{'='*50}")
         print(f"  Fetching {year} Season")
