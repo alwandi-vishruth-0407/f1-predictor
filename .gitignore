@@ -18,6 +18,9 @@ data/processed/*.csv
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 
+# ML Models
+models/*.pkl
+
 # IDE
 .vscode/
 .idea/
