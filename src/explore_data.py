@@ -1,11 +1,3 @@
-"""
-Phase 2: Data Exploration
-Loads all collected race and qualifying data, runs quality checks,
-computes key statistics, and saves charts to data/processed/.
-
-Run from the f1-predictor root:
-    python src/explore_data.py
-"""
 
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -13,16 +5,14 @@ import seaborn as sns
 from scipy.stats import spearmanr
 from pathlib import Path
 
-# make sure the output folder exists before we try saving anything
 output_dir = Path("data/processed")
 output_dir.mkdir(parents=True, exist_ok=True)
 
 sns.set_theme(style="whitegrid")
 
 
-# ------------------------------------------------------------------ #
-#  1. Load and combine every season into one table                    #
-# ------------------------------------------------------------------ #
+
+#  1. Load and combine every season into one table                    
 
 seasons = [2022, 2023, 2024, 2025, 2026]
 
@@ -36,9 +26,9 @@ print(f"Race data loaded: {all_races.shape[0]} rows across {all_races['Year'].nu
 print(f"Qualifying data loaded: {all_quali.shape[0]} rows\n")
 
 
-# ------------------------------------------------------------------ #
-#  2. Data quality checks                                             #
-# ------------------------------------------------------------------ #
+
+#  2. Data quality checks                                             
+
 
 print("=" * 55)
 print("DATA QUALITY REPORT")
@@ -72,9 +62,8 @@ else:
     print("\nNo duplicate entries. Data looks clean.")
 
 
-# ------------------------------------------------------------------ #
-#  3. Question 1: How often does pole position win?                   #
-# ------------------------------------------------------------------ #
+
+#  3. Question 1: How often does pole position win?                   
 
 print("\n" + "=" * 55)
 print("ANALYSIS")
@@ -97,9 +86,9 @@ for year in sorted(all_races["Year"].unique()):
     print(f"  {year}: {wins}/{total} ({wins/total:.0%})")
 
 
-# ------------------------------------------------------------------ #
-#  4. Question 2: Grid vs finish correlation (Spearman)               #
-# ------------------------------------------------------------------ #
+
+#  4. Question 2: Grid vs finish correlation (Spearman)               
+
 
 valid = all_races.dropna(subset=["GridPosition", "Position"])
 overall_corr, overall_p = spearmanr(valid["GridPosition"], valid["Position"])
@@ -114,10 +103,7 @@ for year in sorted(all_races["Year"].unique()):
     print(f"  {year}: {corr:.3f}")
 
 
-# ------------------------------------------------------------------ #
-#  5. Question 3: Team performance across seasons                     #
-# ------------------------------------------------------------------ #
-
+#  5. Question 3: Team performance across seasons                     
 print("\nAverage finishing position by team and season (lower is better):")
 team_perf = all_races.groupby(["TeamName", "Year"])["Position"].mean().unstack("Year")
 team_perf["overall"] = all_races.groupby("TeamName")["Position"].mean()
@@ -125,12 +111,8 @@ team_perf = team_perf.sort_values("overall")
 print(team_perf.round(1).to_string())
 
 
-# ------------------------------------------------------------------ #
-#  6. Question 4: DNF rates                                          #
-# ------------------------------------------------------------------ #
-
-# a status of "Finished", "+1 Lap", "+2 Laps" etc means the driver
-# completed the race. anything else (collision, engine, gearbox...) is a DNF.
+#  6. Question 4: DNF rates                                          
+# a status of "Finished", "+1 Lap", "+2 Laps" etc means the driver completed the race anything else (collision, engine, gearbox...) is a DNF.
 finished_statuses = all_races["Status"].str.contains(
     r"Finished|\+\d+ Lap", na=False, regex=True
 )
@@ -151,9 +133,8 @@ for driver, row in driver_counts.head(10).iterrows():
     print(f"  {driver}: {row['mean']:.1%} ({int(row['count'])} races)")
 
 
-# ------------------------------------------------------------------ #
-#  7. Question 5: Track specialists                                   #
-# ------------------------------------------------------------------ #
+
+#  7. Question 5: Track specialists                                   
 
 print("\nBest driver-track combinations (min 3 appearances):")
 driver_track = all_races.groupby(["Abbreviation", "EventName"])["Position"].agg(["mean", "count"])
@@ -161,9 +142,7 @@ specialists = driver_track[driver_track["count"] >= 3].sort_values("mean")
 print(specialists.head(15).round(1).to_string())
 
 
-# ------------------------------------------------------------------ #
-#  8. Question 6: 2026 regulation impact                              #
-# ------------------------------------------------------------------ #
+#  8. Question 6: 2026 regulation impact                              
 
 print("\nTeam rankings comparison (2025 vs 2026):")
 for year in [2025, 2026]:
@@ -182,9 +161,7 @@ if len(post_2026) > 10:
     print(f"\nGrid prediction strength: pre-2026 = {pre_corr:.3f}, 2026 = {post_corr:.3f}")
 
 
-# ------------------------------------------------------------------ #
-#  9. Positions gained / lost distribution                            #
-# ------------------------------------------------------------------ #
+#  9. Positions gained / lost distribution                            
 
 plot_data = all_races.dropna(subset=["GridPosition", "Position"]).copy()
 plot_data["positions_gained"] = plot_data["GridPosition"] - plot_data["Position"]
@@ -193,10 +170,7 @@ avg_gain = plot_data["positions_gained"].mean()
 std_gain = plot_data["positions_gained"].std()
 print(f"\nPositions gained stats: mean={avg_gain:.2f}, std={std_gain:.2f}")
 
-
-# ------------------------------------------------------------------ #
-#  10. Generate charts                                                #
-# ------------------------------------------------------------------ #
+#  10. Generate charts                                                
 
 print("\nGenerating charts...")
 
@@ -294,10 +268,7 @@ plt.savefig(output_dir / "spearman_per_race.png", dpi=150)
 plt.close()
 print("  Saved spearman_per_race.png")
 
-
-# ------------------------------------------------------------------ #
-#  11. Baseline: "predict finish = grid position"                     #
-# ------------------------------------------------------------------ #
+#  11. Baseline: "predict finish = grid position"                    
 
 print("\n" + "=" * 55)
 print("BASELINE RESULTS")
@@ -321,4 +292,4 @@ print("\nMost predictable races:")
 for _, row in corr_df.nlargest(5, "spearman").iterrows():
     print(f"  {row['year']} {row['event']}: {row['spearman']:.3f}")
 
-print("\nPhase 2 complete. Charts saved to data/processed/")
+
