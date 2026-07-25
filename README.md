@@ -23,7 +23,8 @@ f1-predictor/
 │   ├── data_fetcher.py          # API ingestion script with rate limiting handling
 │   ├── explore_data.py          # EDA, correlation analysis, and data visualization
 │   ├── feature_engineering.py   # Rolling windows, track history, and data merges
-│   └── train_model.py           # Model training, evaluation, and blending
+│   ├── train_model.py           # Model training, evaluation, and blending
+│   └── predict_race.py          # Race-day prediction using live qualifying data
 ├── data/
 │   ├── raw/                     # Raw CSVs from FastF1 (git-ignored)
 │   └── processed/               # Engineered features and generated charts
@@ -31,6 +32,37 @@ f1-predictor/
 ├── check_data.py                # Utility to verify dataset integrity
 └── requirements.txt             # Python dependencies
 ```
+
+## Latest Prediction — Hungarian Grand Prix 2026 (Round 11)
+
+Predicted finishing order generated after qualifying on 2026-07-25:
+
+| Pos | Driver | Team | Grid | Predicted |
+|-----|--------|------|------|-----------|
+| 1 | HAM | Ferrari | 2 | 3.04 |
+| 2 | NOR | McLaren | 1 | 3.37 |
+| 3 | LEC | Ferrari | 3 | 4.11 |
+| 4 | ANT | Mercedes | 4 | 4.57 |
+| 5 | PIA | McLaren | 5 | 6.25 |
+| 6 | VER | Red Bull Racing | 6 | 6.57 |
+| 7 | RUS | Mercedes | 7 | 6.89 |
+| 8 | HAD | Red Bull Racing | 8 | 8.41 |
+| 9 | LIN | Racing Bulls | 9 | 10.23 |
+| 10 | LAW | Racing Bulls | 11 | 11.45 |
+| 11 | HUL | Audi | 10 | 11.86 |
+| 12 | GAS | Alpine | 12 | 12.67 |
+| 13 | COL | Alpine | 13 | 13.18 |
+| 14 | BOR | Audi | 14 | 13.56 |
+| 15 | OCO | Haas F1 Team | 15 | 14.94 |
+| 16 | ALO | Aston Martin | 16 | 15.31 |
+| 17 | BEA | Haas F1 Team | 17 | 16.33 |
+| 18 | SAI | Williams | 18 | 16.57 |
+| 19 | ALB | Williams | 19 | 17.56 |
+| 20 | STR | Aston Martin | 20 | 17.73 |
+| 21 | BOT | Cadillac | 21 | 18.52 |
+| 22 | PER | Cadillac | 22 | 18.87 |
+
+*The "Predicted" column is a 50/50 blend of the ML model output and grid position.*
 
 ## Technical Highlights
 
@@ -59,4 +91,10 @@ f1-predictor/
    python src/explore_data.py
    python src/feature_engineering.py
    python src/train_model.py
+   ```
+
+4. **Predict a Race (after qualifying):**
+   Update the `EVENT` variable in `src/predict_race.py` to match the upcoming race, then run:
+   ```bash
+   python src/predict_race.py
    ```
