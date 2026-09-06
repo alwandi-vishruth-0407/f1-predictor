@@ -33,34 +33,36 @@ f1-predictor/
 └── requirements.txt             # Python dependencies
 ```
 
-## Latest Prediction — Hungarian Grand Prix 2026 (Round 11)
+## Latest Prediction — Italian Grand Prix 2026 (Round 13, Monza)
 
-Predicted finishing order generated after qualifying on 2026-07-25:
+Predicted finishing order generated after qualifying on 2026-09-06.
+
+**Grid penalties applied:** Piastri +3 places, Antonelli/Lawson/Albon start from back of grid (engine penalties).
 
 | Pos | Driver | Team | Grid | Predicted |
 |-----|--------|------|------|-----------|
-| 1 | HAM | Ferrari | 2 | 3.04 |
-| 2 | NOR | McLaren | 1 | 3.37 |
-| 3 | LEC | Ferrari | 3 | 4.11 |
-| 4 | ANT | Mercedes | 4 | 4.57 |
-| 5 | PIA | McLaren | 5 | 6.25 |
-| 6 | VER | Red Bull Racing | 6 | 6.57 |
-| 7 | RUS | Mercedes | 7 | 6.89 |
-| 8 | HAD | Red Bull Racing | 8 | 8.41 |
-| 9 | LIN | Racing Bulls | 9 | 10.23 |
-| 10 | LAW | Racing Bulls | 11 | 11.45 |
-| 11 | HUL | Audi | 10 | 11.86 |
-| 12 | GAS | Alpine | 12 | 12.67 |
-| 13 | COL | Alpine | 13 | 13.18 |
-| 14 | BOR | Audi | 14 | 13.56 |
-| 15 | OCO | Haas F1 Team | 15 | 14.94 |
-| 16 | ALO | Aston Martin | 16 | 15.31 |
-| 17 | BEA | Haas F1 Team | 17 | 16.33 |
-| 18 | SAI | Williams | 18 | 16.57 |
-| 19 | ALB | Williams | 19 | 17.56 |
-| 20 | STR | Aston Martin | 20 | 17.73 |
-| 21 | BOT | Cadillac | 21 | 18.52 |
-| 22 | PER | Cadillac | 22 | 18.87 |
+| 1 | LEC | Ferrari | 3 | 3.69 |
+| 2 | RUS | Mercedes | 2 | 3.76 |
+| 3 | GAS | Alpine | 1 | 4.06 |
+| 4 | HAM | Ferrari | 4 | 4.63 |
+| 5 | PIA | McLaren | 5 | 5.36 |
+| 6 | VER | Red Bull Racing | 6 | 6.46 |
+| 7 | NOR | McLaren | 8 | 6.74 |
+| 8 | COL | Alpine | 7 | 8.64 |
+| 9 | LIN | Racing Bulls | 9 | 9.75 |
+| 10 | BOR | Audi | 10 | 10.91 |
+| 11 | ANT | Mercedes | 20 | 12.16 |
+| 12 | BEA | Haas F1 Team | 11 | 12.37 |
+| 13 | HUL | Audi | 12 | 12.46 |
+| 14 | SAI | Williams | 13 | 13.25 |
+| 15 | OCO | Haas F1 Team | 14 | 14.54 |
+| 16 | TSU | Racing Bulls | 15 | 14.72 |
+| 17 | LAW | Red Bull Racing | 21 | 15.62 |
+| 18 | BOT | Cadillac | 16 | 15.83 |
+| 19 | PER | Cadillac | 17 | 16.24 |
+| 20 | ALO | Aston Martin | 18 | 16.66 |
+| 21 | STR | Aston Martin | 19 | 17.71 |
+| 22 | ALB | Williams | 22 | 18.51 |
 
 *The "Predicted" column is a 50/50 blend of the ML model output and grid position.*
 
