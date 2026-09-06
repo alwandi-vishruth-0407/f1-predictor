@@ -22,7 +22,7 @@ import fastf1
 # 1. CONFIGURE which race you're predicting
 
 YEAR = 2026
-EVENT = "Hungarian Grand Prix"          # Hungary
+EVENT = "Italian Grand Prix"             # Monza
 
 # Get the correct round number automatically instead of hardcoding it
 schedule = fastf1.get_event_schedule(YEAR)
